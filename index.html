@@ -56,3 +56,20 @@ window.curCat=nome;
 document.getElementById('gal').style.display='block';
 });
 </script>
+<style>
+.arrow{display:none!important}
+.card{cursor:pointer}
+</style>
+<script>
+document.addEventListener('click',function(e){
+var card=e.target.closest('.card');if(!card)return;
+var nome=card.querySelector('b').textContent;
+document.getElementById('galTitle').textContent='Galleria - '+nome;
+var saved=JSON.parse(localStorage.getItem('gal_'+nome)||'[]');
+var grid=document.getElementById('galGrid');grid.innerHTML='';
+if(saved.length===0) grid.innerHTML='<p style="color:#aaa;font-size:13px;grid-column:1/3">Ancora vuota. Premi + Aggiungi foto.</p>';
+saved.forEach(function(src){var im=document.createElement('img');im.src=src;grid.appendChild(im)});
+window.curCat=nome;
+document.getElementById('gal').style.display='block';
+});
+</script>
