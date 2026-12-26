@@ -101,3 +101,17 @@ document.getElementById('gal').style.display='block';
 #galGrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 #galGrid img{width:100%!important;height:180px!important;object-fit:cover!important;border-radius:14px!important}
 </style>
+<style>#galAdd2{width:100%;padding:14px;border-radius:999px;background:#d9b8f5;color:#000;font-weight:700;border:none;margin-top:10px;font-size:14px}</style>
+<button id="galAdd2">📸 Scatta foto</button><input type="file" id="galCam" accept="image/*" capture="environment" style="display:none">
+<script>
+document.getElementById('galAdd2').onclick=function(){document.getElementById('galCam').click()};
+document.getElementById('galCam').onchange=function(e){
+var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){
+var saved=JSON.parse(localStorage.getItem('gal_'+window.curCat)||'[]');
+saved.push({src:r.result,cat:prompt('Che capo è? Scrivi: Cappelli, Magliette, Pantaloni, Giacche, Scarpe, Borse o Altro','Altro')||'Altro'});
+localStorage.setItem('gal_'+window.curCat,JSON.stringify(saved));
+var grid=document.getElementById('galGrid');if(grid.querySelector('p'))grid.innerHTML='';
+var im=document.createElement('img');im.src=r.result;im.style.cssText='width:100%;height:180px;object-fit:cover;border-radius:14px';grid.appendChild(im)};
+r.readAsDataURL(f)};
+</script>
