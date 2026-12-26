@@ -110,3 +110,51 @@ if(i===2||i===4) document.querySelector('.meteo').scrollIntoView({behavior:'smoo
 });
 });
 </script>
+<style>
+.meteo{margin-top:12px;border-radius:18px;overflow:hidden;background:#111}
+.meteo-top{background:url('https://destinationwellknown.com/wp-content/uploads/2026/10/where-to-stay-turin.jpg') center/cover;padding:14px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.mrow{display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+.big{font-size:42px;font-weight:900;line-height:1}
+.m-stats{display:flex;justify-content:space-between;padding:12px;font-size:11px;color:#aaa;text-align:center;background:#0a0a0a}
+.m-stats b{color:#fff}
+.hours{display:flex;gap:8px;padding:12px}
+.hour{flex:1;background:#1a1a1a;border-radius:12px;padding:10px;text-align:center;font-size:11px}
+.archie{margin:0 12px 12px;background:#1c0f26;border:1px solid #3a1a50;border-radius:12px;padding:10px;font-size:12px;line-height:1.5}
+.bottom{position:fixed;left:10px;right:10px;bottom:10px;background:#0d0d0d;border-radius:999px;display:flex;padding:5px;z-index:99}
+.b{flex:1;text-align:center;font-size:10px;padding:8px 0;border-radius:999px;color:#888}
+.b.on{background:#fff;color:#000;font-weight:700}
+.hint{text-align:center;font-size:11px;color:#999;padding:10px}
+</style>
+<div class="meteo"><div class="meteo-top" id="meteoImg"><div class="mrow"><span>METEO TORINO</span><span>☁️</span></div><div><div class="big">14°C</div><div style="font-size:12px">Poco nuvoloso</div></div></div><div class="m-stats"><div>💨 Vento<br><b>10 km/h</b></div><div>💧 Umidità<br><b>58%</b></div><div>🌧️ Pioggia<br><b>0%</b></div></div><div class="hours"><div class="hour">15:00<br>☀️<br><b>14°</b></div><div class="hour">18:00<br>🌤️<br><b>12°</b></div><div class="hour">21:00<br>🌙<br><b>10°</b></div></div><div class="archie"><b>Consiglio Archie:</b><br>Perfetto per un layering leggero: giacca sopra hoodie, pantaloni cargo. Evita i capi pesanti oggi.</div></div>
+<p class="hint">Tieni premuto su una foto per cambiarla 📸</p>
+<div class="bottom"><div class="b on">🏠<br>Home</div><div class="b">👕<br>Armadio</div><div class="b">🖼️<br>Media</div><div class="b">🧥<br>Collections</div><div class="b">✨<br>Archie AI</div></div>
+<input type="file" id="picker" accept="image/*" style="display:none">
+<script>
+var picker=document.getElementById('picker'),target=null,timer=null;
+function addPress(el,fn){
+el.addEventListener('touchstart',function(){timer=setTimeout(fn,600)},{passive:true});
+el.addEventListener('touchend',function(){clearTimeout(timer)});
+el.addEventListener('mousedown',function(){timer=setTimeout(fn,600)});
+el.addEventListener('mouseup',function(){clearTimeout(timer)});
+}
+document.querySelectorAll('.card img').forEach(function(img,i){
+addPress(img,function(){target=img;picker.click()});
+var saved=localStorage.getItem('img'+i);if(saved) img.src=saved;
+});
+addPress(document.getElementById('meteoImg'),function(){target='meteo';picker.click()});
+var sm=localStorage.getItem('meteo');if(sm) document.getElementById('meteoImg').style.backgroundImage="url('"+sm+"')";
+picker.onchange=function(e){
+var f=e.target.files[0];if(!f) return;
+var r=new FileReader();r.onload=function(){
+if(target==='meteo'){document.getElementById('meteoImg').style.backgroundImage="url('"+r.result+"')";localStorage.setItem('meteo',r.result);}
+else{target.src=r.result;var idx=[...document.querySelectorAll('.card img')].indexOf(target);localStorage.setItem('img'+idx,r.result);}
+};r.readAsDataURL(f);};
+document.querySelectorAll('.bottom .b').forEach(function(b,i){
+b.onclick=function(){
+document.querySelectorAll('.bottom .b').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+if(i===0) window.scrollTo({top:0,behavior:'smooth'});
+if(i===1||i===3) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
+if(i===2||i===4) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
+}});
+</script>
+</body></html>
