@@ -72,3 +72,21 @@ body{background:#070007!important}
 .bottom{background:#0a0a0a!important;border:1px solid #2a1230}
 .tab{background:rgba(255,255,255,.12)!important}
 </style>
+<style>
+.top{background:linear-gradient(180deg,#0a0010 0%,#2a0a3a 55%,#4a1050 100%)!important}
+.top:before{display:none!important}
+.avatar{display:none!important}
+body{background:#000!important}
+</style>
+<script>
+document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');}})
+document.querySelectorAll('.bottom .b').forEach((b,i)=>{
+b.onclick=()=>{
+document.querySelectorAll('.bottom .b').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+if(i==0) window.scrollTo({top:0,behavior:'smooth'});
+if(i==1) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
+if(i==2) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
+if(i==3) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
+if(i==4) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
+}})
+</script>
