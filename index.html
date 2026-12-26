@@ -28,3 +28,16 @@ if(txt.includes('Armadio')||txt.includes('Media')||txt.includes('Collections')) 
 if(txt.includes('Meteo')||txt.includes('Archie')) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
 });
 </script>
+<script>
+document.querySelectorAll('.arrow').forEach(function(a){
+a.onclick=function(e){e.stopPropagation();
+var card=a.closest('.card');
+var nome=card.querySelector('b').textContent;
+document.getElementById('galTitle').textContent='Galleria - '+nome;
+var saved=JSON.parse(localStorage.getItem('gal_'+nome)||'[]');
+var grid=document.getElementById('galGrid');grid.innerHTML='';
+if(saved.length===0) grid.innerHTML='<p style="color:#aaa;font-size:13px;grid-column:1/3">Ancora vuota. Premi + Aggiungi foto.</p>';
+saved.forEach(function(src){var im=document.createElement('img');im.src=src;grid.appendChild(im)});
+window.curCat=nome;
+document.getElementById('gal').style.display='block';}});
+</script>
