@@ -13,3 +13,18 @@ body:before{background:rgba(0,0,0,.45)!important}
 .bottom{display:none!important}
 .card-in p{display:none!important}
 </style>
+<style>
+.logo{font-size:42px!important}
+.logo sup{font-size:55px!important;vertical-align:top!important;line-height:1!important}
+.card-in .row span:first-child{display:none!important}
+</style>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target.closest('.tab');if(!t)return;
+document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+var txt=t.textContent;
+if(txt.includes('Dashboard')) window.scrollTo({top:0,behavior:'smooth'});
+if(txt.includes('Armadio')||txt.includes('Media')||txt.includes('Collections')) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
+if(txt.includes('Meteo')||txt.includes('Archie')) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
+});
+</script>
