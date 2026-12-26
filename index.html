@@ -90,3 +90,23 @@ if(i==3) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
 if(i==4) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
 }})
 </script>
+<style>
+body{background:#000!important}.wrap{background:#000!important}.hours{background:#000!important}
+.top{background:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&q=80') center/cover!important;filter:none}
+.top:before{background:rgba(60,0,80,.72)!important;display:block!important}
+.top h1{font-size:20px!important;line-height:1.15!important}
+.top p{font-size:12px!important}
+.avatar{display:none!important}
+.m-stats{background:#0a0a0a!important}.item{background:#111!important}
+</style>
+<script>
+var btns=document.querySelectorAll('.bottom .b');
+btns.forEach(function(b,i){
+b.addEventListener('click',function(){
+btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+if(i===0) window.scrollTo({top:0,behavior:'smooth'});
+if(i===1||i===3) document.querySelector('.grid').scrollIntoView({behavior:'smooth'});
+if(i===2||i===4) document.querySelector('.meteo').scrollIntoView({behavior:'smooth'});
+});
+});
+</script>
