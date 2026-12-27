@@ -47,3 +47,21 @@ if(info){
 info.innerHTML='<div style="text-align:center"><div style="font-size:20px">💧</div><div style="font-size:11px;color:#bbb">Umidità</div><div style="font-size:13px;font-weight:700">62%</div></div><div style="text-align:center"><div style="font-size:20px">💨</div><div style="font-size:11px;color:#bbb">Vento</div><div style="font-size:13px;font-weight:700">12 km/h</div></div><div style="text-align:center"><div style="font-size:20px">☀️</div><div style="font-size:11px;color:#bbb">UV</div><div style="font-size:13px;font-weight:700">Moderato</div></div><div style="text-align:center"><div style="font-size:20px">🌧️</div><div style="font-size:11px;color:#bbb">Pioggia</div><div style="font-size:13px;font-weight:700">20%</div></div>';
 }
 </script>
+<script>
+document.querySelectorAll('.archie2 span').forEach(function(s){if(s.textContent.includes('Prova'))s.remove()});
+var box=document.querySelector('.archie2');
+if(box && !document.getElementById('archieFeedback')){
+var f=document.createElement('div');f.id='archieFeedback';
+f.style.cssText='display:flex;gap:8px;margin-top:12px';
+f.innerHTML='<button id="likeBtn" style="flex:1;padding:10px;border-radius:999px;background:#1a1a1a;color:#fff;border:1px solid #444;font-size:13px">👍 Mi piace</button><button id="dislikeBtn" style="flex:1;padding:10px;border-radius:999px;background:#1a1a1a;color:#fff;border:1px solid #444;font-size:13px">👎 Non mi piace</button>';
+box.appendChild(f);
+var parere=document.createElement('input');
+parere.placeholder='Dimmi il tuo parere sul look...';
+parere.style.cssText='width:100%;padding:12px;border-radius:999px;border:1px solid #444;background:#111;color:#fff;margin-top:10px';
+box.appendChild(parere);
+var msg=document.createElement('p');msg.style.cssText='font-size:12px;color:#b78ee6;margin-top:8px';box.appendChild(msg);
+document.getElementById('likeBtn').onclick=function(){msg.textContent='Grazie! Archie ha capito che ti piace questo stile, te lo riproporrà.'};
+document.getElementById('dislikeBtn').onclick=function(){msg.textContent='Ok, capito! Dimmi nel campo sotto cosa non ti piace e Archie cambia idea.'};
+parere.onchange=function(){if(parere.value)msg.textContent='Parere salvato: "'+parere.value+'" - Archie ne terrà conto.';parere.value=''};
+}
+</script>
