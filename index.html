@@ -18,3 +18,14 @@ document.getElementById('gal').style.display='block';
 alert('Codice attivo!');
 document.querySelectorAll('.card').forEach(function(c){c.style.border='3px solid red'});
 </script>
+<script>
+document.querySelectorAll('.card').forEach(function(card){
+card.onclick=function(){
+alert('Hai premuto: '+card.querySelector('b').textContent);
+var g=document.getElementById('gal');
+if(!g){alert('Manca la galleria nel file!');return}
+g.style.display='block';
+var grid=document.getElementById('galGrid');
+if(grid)grid.innerHTML='<p style="color:#fff">Galleria aperta! Ora premi + Aggiungi foto sotto.</p>';
+}});
+</script>
