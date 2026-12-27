@@ -30,3 +30,14 @@ else ans.textContent='Archie: Oggi a Torino 14°C poco nuvoloso. Ti consiglio la
 inp.value='';
 }};
 </script>
+<script>
+var meteo=document.querySelector('.meteo');
+if(meteo && !document.getElementById('meteoInfo')){
+var info=document.createElement('div');
+info.id='meteoInfo';
+info.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:12px;background:#111';
+info.innerHTML='<div style="text-align:center"><div style="font-size:20px">💧</div><div style="font-size:11px;color:#bbb">Umidità</div><div style="font-size:13px;font-weight:700">62%</div></div><div style="text-align:center"><div style="font-size:20px">💨</div><div style="font-size:11px;color:#bbb">Vento</div><div style="font-size:13px;font-weight:700">12 km/h</div></div><div style="text-align:center"><div style="font-size:20px">☀️</div><div style="font-size:11px;color:#bbb">UV</div><div style="font-size:13px;font-weight:700">Moderato</div></div><div style="text-align:center"><div style="font-size:20px">🌅</div><div style="font-size:11px;color:#bbb">Alba</div><div style="font-size:13px;font-weight:700">07:52</div></div>';
+var archie=meteo.querySelector('.archie');
+if(archie)meteo.insertBefore(info,archie);
+}
+</script>
