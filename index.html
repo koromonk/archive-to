@@ -29,3 +29,16 @@ var grid=document.getElementById('galGrid');
 if(grid)grid.innerHTML='<p style="color:#fff">Galleria aperta! Ora premi + Aggiungi foto sotto.</p>';
 }});
 </script>
+<script>
+document.querySelectorAll('.card').forEach(function(card){
+card.onclick=function(){
+var g=document.getElementById('gal');
+if(!g)return;
+var nome=card.querySelector('b').textContent;
+window.curCat=nome;
+var t=document.getElementById('galTitle'); if(t)t.textContent='Galleria - '+nome;
+var grid=document.getElementById('galGrid');
+if(grid)grid.innerHTML='<p style="color:#fff">Galleria aperta! Premi + Aggiungi foto sotto.</p>';
+g.style.display='block';
+}}) ;
+</script>
